@@ -208,7 +208,7 @@ function draw() {
 }
 
 function boot() {
-  window.floodlight = { game, camera }; // handy from the console
+  window.floodlight = { game, camera, step, input, newMatch }; // handy from the console
   const params = new URLSearchParams(location.search);
   const shot = params.get('shot');
   if (shot) {

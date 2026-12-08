@@ -125,7 +125,7 @@ export function shootAt(ball, shooter, tx, ty, power, curl) {
  * The best teammate to pass to in a direction: the one nearest the aim line, favouring those
  * further forward and with no opponent on the line.
  */
-export function pickReceiver(passer, teammates, opponents, dirX, dirY) {
+export function pickReceiver(passer, teammates, opponents, dirX, dirY, minCos = 0.35) {
   let best = null;
   let bestScore = -Infinity;
   for (const mate of teammates) {
@@ -135,7 +135,7 @@ export function pickReceiver(passer, teammates, opponents, dirX, dirY) {
     const d = Math.hypot(dx, dy);
     if (d < 2.5 || d > 45) continue;
     const cos = (dx * dirX + dy * dirY) / d;
-    if (cos < 0.35) continue;
+    if (cos < minCos) continue;
     let blocked = 0;
     for (const foe of opponents) {
       const t = clamp(((foe.x - passer.x) * dx + (foe.y - passer.y) * dy) / (d * d), 0, 1);

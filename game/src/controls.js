@@ -73,7 +73,7 @@ export function createControls(input, screenToWorld) {
           receiver = nearestTo(team, pointer.x, pointer.y, me);
           if (receiver && dist(receiver.x, receiver.y, pointer.x, pointer.y) > 7) receiver = null;
         } else {
-          receiver = pickReceiver(me, team.players, other.players, aimX, aimY);
+          receiver = pickReceiver(me, team.players, other.players, aimX, aimY) ?? pickReceiver(me, team.players, other.players, aimX, aimY, -0.4);
         }
         if (receiver) {
           passTo(ball, me, receiver);
