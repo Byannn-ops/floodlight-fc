@@ -1,0 +1,6 @@
+[
+  { "name": "1-attack.jpg", "query": "?shot=play&seed=3" },
+  { "name": "2-goal.jpg", "query": "?shot=goal&seed=2" },
+  { "name": "3-title.jpg", "query": "?shot=title&seed=1" },
+  { "name": "4-fulltime.jpg", "query": "?shot=end&seed=1" }
+]
